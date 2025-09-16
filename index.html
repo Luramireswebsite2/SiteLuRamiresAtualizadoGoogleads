@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dra. Luciana Ramires - Clínica Fono Neuro Saúde. Especialista em neuromodulação e fonoaudiologia neurológica em Campo Grande-MS. Mais de 25 anos de experiência." />
+    <meta name="keywords" content="neuromodulação, fonoaudiologia, neurologia, Campo Grande, MS, tDCS, reabilitação, AVC, Parkinson, TDAH" />
+    <title>Dra. Luciana Ramires - Clínica Fono Neuro Saúde</title>
+    
+    <!-- Google Site Verification -->
+    <meta name="google-site-verification" content="Rc7jdEskhUqkNraEBF4Zk4bbu_L0hv0nA4oGwvcPsoU" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dra. Luciana Ramires - Clínica Fono Neuro Saúde" />
+    <meta property="og:description" content="Especialista em neuromodulação e fonoaudiologia neurológica. Transformando vidas através de tratamentos inovadores e personalizados." />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Dra. Luciana Ramires - Clínica Fono Neuro Saúde" />
+    <meta property="twitter:description" content="Especialista em neuromodulação e fonoaudiologia neurológica em Campo Grande-MS." />
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17392000453"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17392000453'); // PageView
+    </script>
+    
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1183123329873118');
+      fbq('track', 'PageView');
+    </script>
+  </head>
+  <body>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1183123329873118&ev=PageView&noscript=1"/></noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Script de rastreamento completo -->
+    <script>
+      (function() {
+        'use strict';
+        
+        // Labels das conversões do Google Ads (substituir pelos labels reais)
+        const LEAD_LABEL = 'LEAD_CONVERSION_LABEL'; // Substituir pelo label real da conversão Lead
+        const WHATSAPP_LABEL = 'WHATSAPP_CONVERSION_LABEL'; // Substituir pelo label real da conversão WhatsApp
+        
+        // Função para disparar eventos de WhatsApp/Telefone
+        function trackContactClick() {
+          console.log('Contact click tracked');
+          
+          // Facebook Pixel
+          if (typeof fbq !== 'undefined') {
+            fbq('track', 'Contact');
+          }
+          
+          // Google Ads
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'conversion', { 
+              'send_to': 'AW-17392000453/' + WHATSAPP_LABEL 
+            });
+            gtag('event', 'generate_lead');
+          }
+        }
+        
+        // Função para disparar eventos de Lead
+        function trackLead() {
+          console.log('Lead conversion tracked');
+          
+          // Facebook Pixel
+          if (typeof fbq !== 'undefined') {
+            fbq('track', 'Lead');
+          }
+          
+          // Google Ads
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'conversion', { 
+              'send_to': 'AW-17392000453/' + LEAD_LABEL 
+            });
+            gtag('event', 'generate_lead');
+          }
+        }
+        
+        // Função para rastrear PageView em SPAs
+        function trackPageView() {
+          if (typeof fbq !== 'undefined') {
+            fbq('track', 'PageView');
+          }
+          
+          if (typeof gtag !== 'undefined') {
+            gtag('config', 'AW-17392000453');
+          }
+        }
+        
+        // Aguardar carregamento da página
+        document.addEventListener('DOMContentLoaded', function() {
+          
+          // 1. Rastrear cliques em WhatsApp/Telefone
+          document.addEventListener('click', function(e) {
+            const target = e.target.closest('a');
+            if (!target) return;
+            
+            const href = target.getAttribute('href') || '';
+            const dataCta = target.getAttribute('data-cta');
+            
+            // Detectar links de WhatsApp/Telefone
+            if (href.includes('wa.me') || 
+                href.includes('api.whatsapp.com') || 
+                href.startsWith('tel:') ||
+                dataCta === 'whatsapp' ||
+                dataCta === 'phone') {
+              trackContactClick();
+            }
+          });
+          
+          // 2. Rastrear envio de formulários Formspree
+          const forms = document.querySelectorAll('form[data-track="lead"]');
+          forms.forEach(function(form) {
+            const action = form.getAttribute('action') || '';
+            
+            if (action.includes('formspree.io')) {
+              form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+                const originalText = submitButton ? submitButton.textContent || submitButton.value : '';
+                
+                // Desabilitar botão
+                if (submitButton) {
+                  submitButton.disabled = true;
+                  if (submitButton.textContent !== undefined) {
+                    submitButton.textContent = 'Enviando…';
+                  } else {
+                    submitButton.value = 'Enviando…';
+                  }
+                }
+                
+                // Enviar via fetch
+                fetch(form.action, {
+                  method: 'POST',
+                  body: new FormData(form),
+                  headers: {
+                    'Accept': 'application/json'
+                  }
+                })
+                .then(function(response) {
+                  if (response.ok) {
+                    // Sucesso - disparar conversões
+                    trackLead();
+                    
+                    // Limpar formulário
+                    form.reset();
+                    
+                    // Redirecionar para página de obrigado
+                    setTimeout(function() {
+                      window.location.href = '/obrigado';
+                    }, 1000);
+                    
+                  } else {
+                    throw new Error('Erro no envio');
+                  }
+                })
+                .catch(function(error) {
+                  console.error('Erro ao enviar formulário:', error);
+                  alert('Erro ao enviar, tente novamente.');
+                })
+                .finally(function() {
+                  // Reabilitar botão
+                  if (submitButton) {
+                    submitButton.disabled = false;
+                    if (submitButton.textContent !== undefined) {
+                      submitButton.textContent = originalText;
+                    } else {
+                      submitButton.value = originalText;
+                    }
+                  }
+                });
+              });
+            }
+          });
+          
+          // 3. Fallback para página de obrigado
+          if (window.location.pathname.toLowerCase().includes('obrigado')) {
+            trackLead();
+          }
+          
+        });
+        
+        // 4. Rastreamento para SPAs (React Router)
+        const originalPushState = history.pushState;
+        const originalReplaceState = history.replaceState;
+        
+        history.pushState = function() {
+          originalPushState.apply(history, arguments);
+          setTimeout(trackPageView, 100);
+        };
+        
+        history.replaceState = function() {
+          originalReplaceState.apply(history, arguments);
+          setTimeout(trackPageView, 100);
+        };
+        
+        window.addEventListener('popstate', function() {
+          setTimeout(trackPageView, 100);
+        });
+        
+      })();
+    </script>
+  </body>
+</html>
